@@ -24,9 +24,10 @@ jobs:
       # not carry the rules tests/test_conformance.py asserts. The gate checks
       # the same range at run time, so a local rashid cannot be older.
       #
-      # stac-check stays unpinned on purpose. The stac-check exemption in
-      # docs/conformance.md expires when the upstream crash stops. That only
-      # happens if CI takes each new release.
+      # stac-check stays unpinned. tests/test_stac_valid.py asserts no named
+      # stac-check rule, only that each object validates, so any release
+      # serves, and each new one carries upstream's current schema handling.
+      #
       # duckdb is unpinned, as it is in every other workflow here. Three gates
       # import it to build their own fixtures in a temp directory; without it
       # they do not skip, they fail on the import.
